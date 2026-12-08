@@ -12,7 +12,7 @@ export const profile = {
   email: "abdelouahedidboubrik@gmail.com",
   linkedin: "https://www.linkedin.com/in/abdelouahed-id",
   github: "https://github.com/EVL44",
-  cv: "/CV_Abdelouahed_ID-BOUBRIK_EN.pdf",
+  cv: "https://drive.google.com/file/d/1b6kX_1bQ3tSl9zzrpOGTM1Q0NOE9BY26/view?usp=sharing",
   summary:
     "Final-year Master's student in Embedded Systems, focused on automotive software and ADAS. Hands-on experience in C/C++ and Python, serial and vehicle communication protocols (UART, I2C, CAN), real-time computer vision for driver assistance, and Model-Based Design with MATLAB/Simulink. Rigorous, used to testing, log analysis and clear documentation.",
 };

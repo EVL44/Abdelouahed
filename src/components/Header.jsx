@@ -1,41 +1,39 @@
-// src/components/Header.jsx
-import React from 'react';
-import { Button } from './ui/button';
-import Link from 'next/link';
-import Nav from './Nav';
-import MobileNav from './MobileNav';
-import ThemeToggle from './ThemeToggle'; // Import the new component
+import Link from "next/link";
+import Nav from "./Nav";
+import MobileNav from "./MobileNav";
+import ThemeToggle from "./ThemeToggle";
 
 function Header() {
   return (
-    <header className='py-8 xl:py-12 bg-surface-foreground text-surface'>
-      <div className='container mx-auto flex items-center justify-between'>
-        <Link target='_blank' href='/'> <h1 className='font-extrabold text-xl group'>EVL<span className='text-accent group-hover:text-destructive transition-all duration-500'>44</span></h1> </Link>
+    <header className="sticky top-0 z-30 py-5 bg-surface-foreground/80 backdrop-blur-md border-b border-surface/5">
+      <div className="container mx-auto flex items-center justify-between">
+        <Link href="/" className="font-extrabold text-xl group flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+          <span>
+            EVL<span className="text-accent group-hover:text-orange-400 transition-colors">44</span>
+          </span>
+        </Link>
 
-        {/* PC */}
-        <div className="hidden xl:flex items-center gap-8">
-          <Nav/>
-          <Link href='/contact'>
-            <Button
-              className="text-surface-foreground font-bold rounded-full shadow-xl transition-all duration-500 ease-in-out border-accent
-              bg-accent border-2 hover:bg-transparent hover:border-accent hover:shadow-accent/50 hover:shadow-2xl hover:text-accent
-              hover:scale-105 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 active:scale-95"
-            >
-              Hire Me
-            </Button>
-          </Link>
+        {/* Desktop */}
+        <div className="hidden xl:flex items-center gap-4">
+          <Nav />
           <ThemeToggle />
+          <Link
+            href="/contact"
+            className="px-5 py-2 rounded-full bg-accent text-stone-950 font-bold text-sm hover:shadow-lg hover:shadow-accent/40 hover:scale-105 transition-all"
+          >
+            Hire Me
+          </Link>
         </div>
 
-        {/* Telephone */}
+        {/* Mobile */}
         <div className="xl:hidden flex items-center gap-4">
-          <ThemeToggle /> {/* Also add it for mobile view */}
-          <MobileNav/>
+          <ThemeToggle />
+          <MobileNav />
         </div>
-
       </div>
     </header>
-  )
+  );
 }
 
 export default Header;

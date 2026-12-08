@@ -156,3 +156,74 @@
     -webkit-text-stroke: 1px hsl(var(--accent)); /* Using theme variable */
   }
 }
+
+/* ---------- Embedded / PCB visual language ---------- */
+@layer utilities {
+  .bg-grid {
+    background-image:
+      linear-gradient(hsl(var(--surface) / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--surface) / 0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .mask-fade {
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+  .glow-accent {
+    box-shadow: 0 0 0 1px hsl(var(--accent) / 0.4), 0 20px 60px -20px hsl(var(--accent) / 0.5);
+  }
+  .text-gradient {
+    background: linear-gradient(90deg, hsl(var(--accent)), hsl(35 100% 60%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* IC-package pins around the portrait */
+.chip-pins::before,
+.chip-pins::after {
+  content: "";
+  position: absolute;
+  top: 12%;
+  bottom: 12%;
+  width: 14px;
+  background: repeating-linear-gradient(
+    to bottom,
+    hsl(var(--accent) / 0.85) 0 8px,
+    transparent 8px 22px
+  );
+}
+.chip-pins::before { left: -14px; }
+.chip-pins::after { right: -14px; }
+.chip-pins-x::before,
+.chip-pins-x::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  height: 14px;
+  background: repeating-linear-gradient(
+    to right,
+    hsl(var(--accent) / 0.85) 0 8px,
+    transparent 8px 22px
+  );
+}
+.chip-pins-x::before { top: -14px; }
+.chip-pins-x::after { bottom: -14px; }
+
+@keyframes blink { 50% { opacity: 0; } }
+.caret::after {
+  content: "_";
+  margin-left: 2px;
+  color: hsl(var(--accent));
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(400%); }
+}
+.scanline {
+  animation: scan 4s linear infinite;
+}

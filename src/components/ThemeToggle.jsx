@@ -1,47 +1,32 @@
-// src/components/ThemeToggle.jsx
 "use client";
 
-import { useState, useEffect } from 'react';
-import { Sun, Moon } from 'lucide-react';
+import { useState, useEffect } from "react";
+import { Sun, Moon } from "lucide-react";
 
 const ThemeToggle = () => {
-  const [mounted, setMounted] = useState(false);
-  const [theme, setTheme] = useState(() => {
-    if (typeof window !== 'undefined') {
-      const savedTheme = localStorage.getItem('theme');
-      return savedTheme || 'dark';
-    }
-    return 'dark';
-  });
+  const [theme, setTheme] = useState(null);
 
-  // This effect runs only on the client, after the component has mounted
+  // Read the theme the inline script in layout.jsx already applied.
   useEffect(() => {
-    setMounted(true);
+    setTheme(document.body.classList.contains("light") ? "light" : "dark");
   }, []);
 
-  // Apply the theme to the body and save to localStorage
   useEffect(() => {
-    document.body.classList.remove('light', 'dark');
+    if (!theme) return;
+    document.body.classList.remove("light", "dark");
     document.body.classList.add(theme);
-    localStorage.setItem('theme', theme);
+    localStorage.setItem("theme", theme);
   }, [theme]);
 
-  const toggleTheme = () => {
-    setTheme(prevTheme => (prevTheme === 'dark' ? 'light' : 'dark'));
-  };
-  
-  // Don't render anything until the component has mounted on the client
-  if (!mounted) {
-    return null;
-  }
+  if (!theme) return <span className="w-9 h-9" />;
 
   return (
-    <button onClick={toggleTheme} variant="outline" size="icon">
-      {theme === 'dark' ? (
-        <Sun className="h-[1.2rem] w-[1.2rem] text-accent" />
-      ) : (
-        <Moon className="h-[1.2rem] w-[1.2rem] text-accent" />
-      )}
+    <button
+      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      aria-label="Toggle theme"
+      className="w-9 h-9 rounded-lg border border-surface/15 flex items-center justify-center text-accent hover:border-accent transition-colors"
+    >
+      {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
     </button>
   );
 };

@@ -13,16 +13,14 @@ export async function POST(request) {
     });
 
     if (admin && admin.password === password) {
-      // Create the token
       const token = sign({ userId: admin.id }, SECRET_KEY, { expiresIn: '1h' });
 
-      // 1. Create a response object first
       const response = NextResponse.json({ message: 'Login successful' });
 
-      // 2. Set the cookie on the response object
+      
       response.cookies.set('auth_token', token, {
         httpOnly: true,
-        secure: process.env.NODE_ENV !== 'development', // Use secure cookies in production
+        secure: process.env.NODE_ENV !== 'development',
         sameSite: 'strict',
         path: '/',
       });

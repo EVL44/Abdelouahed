@@ -1,125 +1,159 @@
 "use client";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { motion } from "framer-motion";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { FaEnvelope, FaPhoneAlt, FaMapMarkedAlt } from "react-icons/fa";
+import SectionHeading from "@/components/SectionHeading";
+import { profile, services } from "@/lib/data";
 
 const info = [
-  { icon: <FaPhoneAlt />, title: "phone", description: "(+212) 767 251 378" },
-  { icon: <FaEnvelope />, title: "email", description: "abdelouahedidboubrik@gm" },
-  { icon: <FaMapMarkedAlt />, title: "address", description: "Agadir, Morocco" },
+  { icon: <FaPhoneAlt />, title: "Phone", description: profile.phone, href: `tel:${profile.phone.replace(/\s/g, "")}` },
+  { icon: <FaEnvelope />, title: "Email", description: profile.email, href: `mailto:${profile.email}` },
+  { icon: <FaMapMarkedAlt />, title: "Location", description: profile.location },
 ];
 
+const emptyForm = { firstName: "", lastName: "", email: "", phoneNumber: "", service: "", message: "" };
+
 function Contact() {
-  const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    phoneNumber: '',
-    service: '',
-    message: '',
-  });
+  const [formData, setFormData] = useState(emptyForm);
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
-  
+
   const handleSelectChange = (value) => {
     setFormData((prev) => ({ ...prev, service: value }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setStatus("sending");
     try {
-      const response = await fetch('/api/requests', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      const response = await fetch("/api/requests", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       });
-
       if (response.ok) {
-        alert('Request sent successfully!');
-        setFormData({
-            firstName: '', lastName: '', email: '', phoneNumber: '', service: '', message: '',
-        });
+        setStatus("sent");
+        setFormData(emptyForm);
       } else {
-        alert('Failed to send request.');
+        setStatus("error");
       }
     } catch (error) {
-      console.error('Error submitting form:', error);
-      alert('An error occurred while submitting the form.');
+      console.error("Error submitting form:", error);
+      setStatus("error");
     }
   };
 
   return (
-    <motion.section 
-      initial={{ opacity: 0 }} 
-      animate={{ opacity: 1,
-        transition: { delay: 1, duration: 0.4, ease: 'easeIn'}
-      }}  
-      className=" py-6 "
+    <motion.section
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1, transition: { delay: 0.6, duration: 0.4, ease: "easeIn" } }}
+      className="container mx-auto pt-10 xl:pt-16"
     >
-      <div className="container mx-auto">
-        <div className="flex flex-col xl:flex-row gap-[30px]">
-          <div className="xl:h-[54%] order-2 xl:order-none">
-            <form onSubmit={handleSubmit} className="flex flex-col gap-6 p-10 bg-subtle-background rounded-xl "> 
-              <h3 className="text-4xl text-accent"> Let's work together.</h3>
-              <p className="text-muted-foreground">If you are intressted to work with me, contact me with this form or with my email.</p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Input name="firstName" type="text" placeholder="First Name" value={formData.firstName} onChange={handleChange} required />
-                <Input name="lastName" type="text" placeholder="Last Name" value={formData.lastName} onChange={handleChange} required />
-                <Input name="email" type="email" placeholder="Email" value={formData.email} onChange={handleChange} required />
-                <Input name="phoneNumber" type="tel" placeholder="Phone Number" value={formData.phoneNumber} onChange={handleChange} />
-              </div>
-
-              <Select onValueChange={handleSelectChange} value={formData.service} required>
-                <SelectTrigger className="w-full ">
-                  <SelectValue placeholder="Select a Service"/>
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    <SelectLabel>Select a Service</SelectLabel>
-                    <SelectItem value="Web Development">Web Development</SelectItem>
-                    <SelectItem value="IoT & Embedded Systems">IoT & Embedded Systems</SelectItem>
-                    <SelectItem value="Cyber Security">Cyber Security</SelectItem>
-                    <SelectItem value="AI & ML">AI & ML</SelectItem>
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-
-              <Textarea name="message" className="h-[200px]" placeholder="write your message here." value={formData.message} onChange={handleChange} required />
-              <Button type="submit" size="md" className="max-w-40 text-accent-foreground font-bold rounded-full shadow-xl transition-all duration-500 ease-in-out border-accent
-              bg-accent border-2 hover:bg-transparent hover:border-accent hover:shadow-accent/50 hover:shadow-2xl hover:text-accent
-                hover:scale-105 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 active:scale-95 py-2">
-                Submit
-              </Button>
-            </form>
+      <SectionHeading
+        label="contact"
+        title={<>Let&apos;s <span className="text-gradient">work together</span></>}
+        description="Internship offer, embedded project or just a question: send a message or reach me directly."
+        className="mb-12"
+      />
+      <div className="grid xl:grid-cols-[1.4fr_1fr] gap-8">
+        <form
+          onSubmit={handleSubmit}
+          className="flex flex-col gap-5 p-8 xl:p-10 rounded-2xl border border-surface/10 bg-subtle-background/60"
+        >
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <Input name="firstName" type="text" placeholder="First name" value={formData.firstName} onChange={handleChange} required />
+            <Input name="lastName" type="text" placeholder="Last name" value={formData.lastName} onChange={handleChange} required />
+            <Input name="email" type="email" placeholder="Email" value={formData.email} onChange={handleChange} required />
+            <Input name="phoneNumber" type="tel" placeholder="Phone number" value={formData.phoneNumber} onChange={handleChange} />
           </div>
-          <div className="flex-1 flex items-center xl:justify-end order-1 xl:order-none mb-8 xl:mb-0">
-            <ul className="flex flex-col gap-10">
-              {info.map((item, index) => {
-                return (
-                  <li key={index} className="flex items-center gap-6"> 
-                    <div className="w-[52px] h-[52px] xl:w-[72px] xl:h-[72px] bg-subtle-background text-accent rounded-md flex items-center justify-center ">
-                      <div>{item.icon}</div>
-                    </div>
-                    <div className="flex-1">
-                      <p className="text-muted-foreground">{item.title}</p>
-                      <h3>{item.description}</h3>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
+
+          <Select onValueChange={handleSelectChange} value={formData.service} required>
+            <SelectTrigger className="w-full">
+              <SelectValue placeholder="What is it about?" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectLabel>Subject</SelectLabel>
+                <SelectItem value="PFE Internship">PFE Internship (2027)</SelectItem>
+                {services.map((s) => (
+                  <SelectItem key={s.num} value={s.title}>
+                    {s.title}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+
+          <Textarea
+            name="message"
+            className="h-[200px]"
+            placeholder="Write your message here."
+            value={formData.message}
+            onChange={handleChange}
+            required
+          />
+
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              type="submit"
+              disabled={status === "sending"}
+              className="bg-accent text-stone-950 font-bold rounded-full px-8 py-3 hover:shadow-2xl hover:shadow-accent/40 hover:scale-105 active:scale-95 transition-all disabled:opacity-60"
+            >
+              {status === "sending" ? "Sending..." : "Send message"}
+            </button>
+            {status === "sent" && <p className="text-sm text-emerald-500">Message sent. I&apos;ll get back to you soon.</p>}
+            {status === "error" && (
+              <p className="text-sm text-red-500">
+                Couldn&apos;t send it. Please email me at {profile.email}.
+              </p>
+            )}
+          </div>
+        </form>
+
+        <div className="flex flex-col gap-5">
+          {info.map((item) => {
+            const inner = (
+              <>
+                <div className="w-14 h-14 shrink-0 rounded-xl bg-accent/10 border border-accent/30 text-accent flex items-center justify-center text-lg group-hover:bg-accent group-hover:text-stone-950 transition-all">
+                  {item.icon}
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm text-surface/50">{item.title}</p>
+                  <p className="font-semibold break-all">{item.description}</p>
+                </div>
+              </>
+            );
+            const cls = "group flex items-center gap-5 p-5 rounded-2xl border border-surface/10 hover:border-accent/60 transition-all";
+            return item.href ? (
+              <a key={item.title} href={item.href} className={cls}>
+                {inner}
+              </a>
+            ) : (
+              <div key={item.title} className={cls}>
+                {inner}
+              </div>
+            );
+          })}
+          <div className="p-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/5">
+            <div className="flex items-center gap-2 text-emerald-500 font-bold mb-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              Available
+            </div>
+            <p className="text-sm text-surface/70">
+              {profile.availability}: embedded systems, automotive software or ADAS.
+            </p>
           </div>
         </div>
       </div>
     </motion.section>
-  )
+  );
 }
 
 export default Contact;

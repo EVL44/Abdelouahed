@@ -48,8 +48,8 @@ const SheetContent = React.forwardRef(({ side = "right", className, children, ..
     <SheetOverlay />
     <SheetPrimitive.Content ref={ref} className={cn(sheetVariants({ side }), className)} {...props}>
       <SheetPrimitive.Close
-        className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 disabled:pointer-events-none data-[state=open]:bg-secondary">
-        <IoMdClose className="text-3xl text-stone-950" />
+        className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border border-surface/25 bg-surface-foreground text-surface hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+        <IoMdClose className="text-2xl" />
         <span className="sr-only">Close</span>
       </SheetPrimitive.Close>
       {children}

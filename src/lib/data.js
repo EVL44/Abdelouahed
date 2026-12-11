@@ -1,3 +1,13 @@
+import evilChess from "./projects/evilchess";
+import autonomous_drone from "./projects/autonomous-drone";
+import smart_retail from "./projects/smart-retail";
+import pro_vision from "./projects/pro-vision";
+import optiirrig from "./projects/optiirrig";
+import iise_image_analyzer from "./projects/iise-image-analyzer";
+import filtrum from "./projects/filtrum";
+import leakd from "./projects/leakd";
+import class_management from "./projects/class-management";
+
 // Single source of truth for portfolio content (mirrors the CV).
 
 export const profile = {
@@ -48,90 +58,18 @@ export const focusAreas = [
 ];
 
 export const projects = [
-  {
-    slug: "autonomous-drone",
-    title: "Autonomous Drone",
-    subtitle: "Team project · S500 quadcopter",
-    category: "Embedded",
-    date: "Ongoing",
-    status: "ongoing",
-    metric: { value: "GPS", label: "waypoint missions" },
-    description:
-      "Full integration of an S500 quadcopter around a Pixhawk flight controller, from wiring and calibration to autonomous missions.",
-    bullets: [
-      "Integrated Pixhawk flight controller, GPS, ESCs/motors, RC receiver and telemetry radio.",
-      "ArduPilot calibration (IMU, compass, ESC) and autonomous GPS waypoint missions.",
-      "Flight log and trace analysis to tune and validate behaviour.",
-    ],
-    tech: ["Pixhawk", "ArduPilot", "GPS", "C++", "MAVLink", "UART", "I2C"],
-  },
-  {
-    slug: "smart-retail",
-    title: "Smart Retail",
-    subtitle: "Embedded object recognition",
-    category: "Vision",
-    date: "Nov. 2026",
-    status: "done",
-    metric: { value: "RPi 5", label: "on-device inference" },
-    description:
-      "Real-time perception pipeline that detects and recognises products directly on a Raspberry Pi 5.",
-    bullets: [
-      "Object detection and recognition with YOLOv8 running on the edge.",
-      "OpenCV capture and pre-processing pipeline with a Tkinter operator UI.",
-    ],
-    tech: ["Raspberry Pi 5", "YOLOv8", "OpenCV", "Python", "Tkinter"],
-  },
-  {
-    slug: "pro-vision",
-    title: "Pro-Vision v2.0",
-    subtitle: "ADAS driver drowsiness detection",
-    category: "ADAS",
-    date: "Apr. 2026",
-    status: "done",
-    metric: { value: ">30", label: "FPS driver monitoring" },
-    description:
-      "Driver monitoring system that tracks fatigue signs from an onboard camera and alerts in real time.",
-    bullets: [
-      "Real-time driver monitoring at more than 30 FPS on a Raspberry Pi 4.",
-      "ROI extraction and CLAHE contrast processing for robust detection in poor lighting.",
-      "Streamlit dashboard for live monitoring and alerts.",
-    ],
-    tech: ["Python", "OpenCV", "Streamlit", "Raspberry Pi 4"],
-  },
-  {
-    slug: "optiirrig",
-    title: "OptiIrrig",
-    subtitle: "Smart IoT irrigation",
-    category: "IoT",
-    date: "Apr. 2026",
-    status: "done",
-    metric: { value: "ESP32", label: "sensor node + cloud" },
-    description:
-      "IoT platform that measures soil moisture and drives irrigation pumps, with a cloud backend.",
-    bullets: [
-      "Soil-moisture sensing and pump control firmware on ESP32 (C/C++).",
-      "FastAPI cloud backend for data collection and remote control.",
-    ],
-    tech: ["ESP32", "C/C++", "Python", "FastAPI"],
-  },
-  {
-    slug: "iise-image-analyzer",
-    title: "IISE Image Analyzer Pro",
-    subtitle: "MATLAB image processing",
-    category: "Vision",
-    date: "Apr. 2026",
-    status: "done",
-    metric: { value: "MATLAB", label: "processing toolkit" },
-    description:
-      "Desktop image-processing application built in MATLAB for analysis and teaching.",
-    bullets: [
-      "Edge detection (Sobel), segmentation (Otsu) and histogram analysis.",
-    ],
-    tech: ["MATLAB", "Image processing", "Sobel", "Otsu"],
-  },
+  autonomous_drone,
+  smart_retail,
+  pro_vision,
+  optiirrig,
+  iise_image_analyzer,
+  filtrum,
+  leakd,
+  class_management,
+  evilChess
 ];
 
-export const projectCategories = ["All", "Embedded", "ADAS", "IoT", "Vision"];
+export const projectCategories = ["All", ...new Set(projects.map(p => p.category))];
 
 export const experience = [
   {

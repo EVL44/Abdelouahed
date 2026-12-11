@@ -19,8 +19,8 @@ function Projects() {
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
         <SectionHeading
           label="projects"
-          title={<>Built on <span className="text-gradient">real hardware</span></>}
-          description="Embedded, IoT, ADAS and computer vision projects: from wiring and calibration to real-time software and dashboards."
+          title={<>Engineering <span className="text-gradient">projects</span></>}
+          description="Explore embedded hardware, signal processing and software projects."
         />
         <a
           href={profile.github}

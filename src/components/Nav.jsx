@@ -6,6 +6,7 @@ export const links = [
   { name: "Home", path: "/" },
   { name: "Services", path: "/services" },
   { name: "Projects", path: "/projects" },
+  { name: "Workbench", path: "/workbench" },
   { name: "Resume", path: "/resume" },
   { name: "Contact", path: "/contact" },
 ];
@@ -16,7 +17,7 @@ function Nav() {
   return (
     <nav className="flex items-center gap-1 rounded-full border border-surface/10 bg-subtle-background/60 p-1">
       {links.map((link) => {
-        const active = link.path === pathname;
+        const active = link.path === pathname || pathname.startsWith(link.path + "/");
         return (
           <Link
             href={link.path}

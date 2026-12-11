@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Cpu, Car, Wifi, ScanEye, Plane } from "lucide-react";
 
 const categoryIcon = {
@@ -11,7 +12,7 @@ function ProjectCard({ project, index = 0, compact = false }) {
   const Icon = categoryIcon[project.category] || Cpu;
 
   return (
-    <article className="group relative flex flex-col h-full rounded-2xl border border-surface/10 bg-subtle-background/60 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-2xl hover:shadow-accent/10">
+    <Link href={`/projects/${project.slug}`} aria-label={`View ${project.title}`} className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent group relative flex flex-col h-full rounded-2xl border border-surface/10 bg-subtle-background/60 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-2xl hover:shadow-accent/10">
       {/* Spec-sheet header */}
       <div className="relative h-36 bg-grid border-b border-surface/10 overflow-hidden">
         <div className="absolute inset-x-0 h-10 bg-gradient-to-b from-transparent via-accent/10 to-transparent scanline opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -74,7 +75,7 @@ function ProjectCard({ project, index = 0, compact = false }) {
           ))}
         </div>
       </div>
-    </article>
+    </Link>
   );
 }
 

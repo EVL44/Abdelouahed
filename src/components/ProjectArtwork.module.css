@@ -1,0 +1,18 @@
+.plate {
+  color:var(--ink);
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  min-height:clamp(10rem,24vw,17rem);
+  border-radius:1rem;
+  background-color:var(--base);
+  background-image:radial-gradient(circle at center,transparent 33%,#0005),radial-gradient(#ffffff32 1px,transparent 1px);
+  background-size:auto,14px 14px;
+}
+.plate::before { content:""; position:absolute; width:9.5rem; aspect-ratio:1; border-radius:50%; border:1px solid currentColor; opacity:.23; box-shadow:0 0 0 20px #ffffff0b,0 0 0 42px #ffffff08; }
+.mark { width:7.5rem; height:7.5rem; position:relative; filter:drop-shadow(0 6px 9px #0006); }
+.plate[data-project="evilchess"] {background-image:repeating-conic-gradient(#ffffff10 0 25%,transparent 0 50%);background-size:3.5rem 3.5rem}
+.plate[data-project="filtrum"] {background-image:repeating-linear-gradient(90deg,transparent 0 11px,#ffffff17 11px 12px)}
+.plate[data-project="autonomous-drone"] .mark {width:10rem;height:10rem}

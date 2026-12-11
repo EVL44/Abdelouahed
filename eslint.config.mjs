@@ -1,6 +1,13 @@
-import next from 'eslint-config-next';
+import { FlatCompat } from "@eslint/eslintrc";
+import { fileURLToPath } from "node:url";
 
-export default [
-  ...next,
-  // You can add your custom rules here if you have any
+const compat = new FlatCompat({
+  baseDirectory: fileURLToPath(new URL(".", import.meta.url)),
+});
+
+const config = [
+  { ignores: [".next/**", ".next-dev/**", "src/generated/**"] },
+  ...compat.extends("next/core-web-vitals"),
 ];
+
+export default config;
